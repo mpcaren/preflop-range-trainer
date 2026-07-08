@@ -1,0 +1,10 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Logs
+npm-debug.log*
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
