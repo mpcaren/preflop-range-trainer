@@ -4,7 +4,7 @@ import { RANKS, SUITS, cardSortKey, handClass } from './poker.js'
 // File format: "# key: value" headers, then "<hand> <weight> <raise> <call> <fold>"
 // per hand class. weight = how often the hand reaches this decision node.
 
-const rawFiles = import.meta.glob('../ranges8/*.txt', {
+const rawFiles = import.meta.glob('../ranges8/**/*.txt', {
   query: '?raw',
   import: 'default',
   eager: true,

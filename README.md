@@ -17,7 +17,7 @@ Sizings: opens 2 BB from LJ/HJ, 2.2 BB from CO, 2.5 BB from BTN, 3 BB from SB; 3
 
 ## 100bb 8-max (no rake)
 
-Extracted from GTO Wizard solution screenshots (`100bb 8 max ranges/`) by pixel analysis of the strategy grids, into per-spot text files (`100bb 8max ranges txt/`, format: `<hand> <weight> <raiseFreq> <callFreq> <foldFreq>` per hand class, with header lines describing the spot and sizes). 89 spots:
+Extracted from GTO Wizard solution screenshots by pixel analysis of the strategy grids, into per-spot text files (`100bb 8max ranges txt/`, sorted into `RFI`, `facing an open`, `facing a 3-bet`, and `facing a 4-bet` subfolders; format: `<hand> <weight> <raiseFreq> <callFreq> <foldFreq>` per hand class, with header lines describing the spot and sizes). 89 spots:
 
 - **RFI** for all 7 positions (UTG, UTG+1, LJ, HJ, CO, BTN, SB — the SB strategy includes limps)
 - **Facing an open** — every position/opener pair, including BB defense (28 spots)
