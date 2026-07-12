@@ -40,11 +40,40 @@ h1 {
   color: #b8c4cd;
 }
 
+.mode-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.mode-toggle {
+  display: flex;
+  border: 1px solid #2c3944;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mode-btn {
+  background: #161d24;
+  color: #7d8c98;
+  border: none;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #2d6fa8;
+  color: #fff;
+}
+
 .filters {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: 12px 0;
 }
 
 .filters label {
@@ -201,6 +230,19 @@ h1 {
 }
 
 /* ---- Cards ---- */
+
+.seats-8 .seat-plate {
+  min-width: 66px;
+  padding: 4px 8px;
+}
+
+.seats-8 .seat-pos {
+  font-size: 12px;
+}
+
+.seats-8 .seat-stack {
+  font-size: 11px;
+}
 
 .hole-cards {
   display: flex;

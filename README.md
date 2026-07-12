@@ -1,21 +1,30 @@
-# 6-Max Preflop Trainer
+# Preflop Trainer
 
-A quiz-based preflop training app for 6-max no-limit hold'em cash games (100 BB deep), built with React + Vite. It deals you a random hand in a random preflop spot, shows the full table with stack sizes in big blinds, and asks you to Fold, Call, or Raise. After each answer it shows the GTO frequency mix for your exact combo.
+A quiz-based preflop training app for no-limit hold'em cash games (100 BB deep), built with React + Vite. It deals you a random hand in a random preflop spot, shows the full table with stack sizes in big blinds, and asks you to Fold, Call, or Raise. After each answer it shows the GTO frequency mix for your exact combo.
 
-Ranges are NL50 GTO solutions loaded from plain-text range files (`combo: frequency` format, e.g. `AcKd: 1`).
+Two range sets are included, switchable with a toggle in the app:
 
-## Spots covered
+## NL50 6-max
+
+Loaded from plain-text range files (`combo: frequency` format, e.g. `AcKd: 1`).
 
 - **Open raises (RFI)** from LJ, HJ, CO, BTN, SB
 - **BB defense** vs opens from every position (3-bet range + calling range)
 - **SB vs open** (3-bet or fold) vs LJ, HJ, CO, BTN
 - **In-position 3-bets**: HJ vs LJ, CO vs LJ/HJ, BTN vs LJ/HJ/CO
 
-## Sizing conventions
+Sizings: opens 2 BB from LJ/HJ, 2.2 BB from CO, 2.5 BB from BTN, 3 BB from SB; 3-bets 3× the open in position, 4.5× from the SB, 5.5× from the BB.
 
-- Blinds 0.5 / 1 BB, 100 BB starting stacks
-- Opens: 2 BB from LJ/HJ, 2.2 BB from CO, 2.5 BB from BTN, 3 BB from SB
-- 3-bets: 3× the open in position, 4.5× from the SB, 5.5× from the BB
+## 100bb 8-max (no rake)
+
+Extracted from GTO Wizard solution screenshots (`100bb 8 max ranges/`) by pixel analysis of the strategy grids, into per-spot text files (`100bb 8max ranges txt/`, format: `<hand> <weight> <raiseFreq> <callFreq> <foldFreq>` per hand class, with header lines describing the spot and sizes). 89 spots:
+
+- **RFI** for all 7 positions (UTG, UTG+1, LJ, HJ, CO, BTN, SB — the SB strategy includes limps)
+- **Facing an open** — every position/opener pair, including BB defense (28 spots)
+- **Facing a 3-bet** — every opener/3-bettor pair (28 spots)
+- **Facing a 4-bet** — every 3-bettor/4-bettor pair except CO-vs-LJ and BTN-vs-LJ, which were not in the source screenshots (26 spots)
+
+Opens are 2.5 BB (3 BB from SB); 3-bet/4-bet sizes vary by position and are taken from the solver output per spot. In "facing a 3-bet/4-bet" spots the dealt hands are weighted by how often each hand actually reaches that node.
 
 ## How to run
 

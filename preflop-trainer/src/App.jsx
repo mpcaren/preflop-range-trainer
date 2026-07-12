@@ -1,40 +1,45 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Table from './components/Table.jsx'
-import { handClass, SUIT_SYMBOL } from './lib/poker.js'
+import { SUIT_SYMBOL, handClass } from './lib/poker.js'
 import { buildQuestion, GROUPS } from './lib/scenarios.js'
+import { buildQuestion8, GROUPS8 } from './lib/scenarios8.js'
 
 const EPS = 0.001
 
-function fmt(n) {
-  return Number.isInteger(n) ? String(n) : n.toFixed(1)
+const MODES = {
+  '6max': { label: 'NL50 6-max', groups: GROUPS, build: buildQuestion },
+  '8max': { label: '100bb 8-max (no rake)', groups: GROUPS8, build: buildQuestion8 },
+}
+
+const DEFAULT_ENABLED = {
+  '6max': { rfi: true, bb: true, sb: true, ip: true },
+  '8max': { rfi: true, vsOpen: true, vs3bet: true, vs4bet: true },
 }
 
 function pct(f) {
   return `${Math.round(f * 100)}%`
 }
 
-function describe(question) {
-  const { scenario } = question
-  if (!scenario.villain) {
-    return `Folded to you in the ${scenario.hero}.`
-  }
-  const after =
-    scenario.hero === 'BB'
-      ? ''
-      : ' Folded to you.'
-  return `${scenario.villain} raises to ${fmt(scenario.openSize)} BB.${after} You are in the ${scenario.hero}.`
-}
-
 export default function App() {
-  const [enabled, setEnabled] = useState({ rfi: true, bb: true, sb: true, ip: true })
-  const [question, setQuestion] = useState(() => buildQuestion({ rfi: true, bb: true, sb: true, ip: true }))
+  const [mode, setMode] = useState('6max')
+  const [enabled, setEnabled] = useState(DEFAULT_ENABLED)
+  const [question, setQuestion] = useState(() => buildQuestion(DEFAULT_ENABLED['6max']))
   const [answer, setAnswer] = useState(null) // 'raise' | 'call' | 'fold'
   const [score, setScore] = useState({ hands: 0, correct: 0, streak: 0 })
 
-  const nextHand = useCallback(() => {
-    setQuestion(buildQuestion(enabled))
-    setAnswer(null)
-  }, [enabled])
+  const nextHand = useCallback(
+    (m = mode, en = enabled) => {
+      setQuestion(MODES[m].build(en[m]))
+      setAnswer(null)
+    },
+    [mode, enabled],
+  )
+
+  const switchMode = (m) => {
+    if (m === mode) return
+    setMode(m)
+    nextHand(m, enabled)
+  }
 
   const answered = answer !== null
   const { freqs } = question
@@ -77,31 +82,23 @@ export default function App() {
 
   const toggleGroup = (g) => {
     setEnabled((prev) => {
-      const next = { ...prev, [g]: !prev[g] }
+      const cur = prev[mode]
+      const next = { ...cur, [g]: !cur[g] }
       if (!Object.values(next).some(Boolean)) return prev // keep at least one
-      return next
+      return { ...prev, [mode]: next }
     })
   }
-
-  const raiseLabel = question.scenario.villain
-    ? `3-Bet to ${fmt(question.scenario.raiseTo)} BB`
-    : `Raise to ${fmt(question.scenario.raiseTo)} BB`
-  const callLabel =
-    question.toCall !== null && question.toCall > 0
-      ? `Call ${fmt(question.toCall)} BB`
-      : question.scenario.hero === 'SB' && !question.scenario.villain
-        ? 'Limp 0.5 BB'
-        : 'Call'
 
   const wasCorrect = answered && freqs[answer] > EPS
   const [c1, c2] = question.cards
   const handLabel = `${c1[0]}${SUIT_SYMBOL[c1[1]]} ${c2[0]}${SUIT_SYMBOL[c2[1]]} (${handClass(c1, c2)})`
+  const groups = MODES[mode].groups
 
   return (
     <div className="app">
       <header>
         <h1>Preflop Trainer</h1>
-        <div className="sub">NL50 GTO ranges · 6-max · 100 BB cash</div>
+        <div className="sub">100 BB cash · GTO ranges</div>
         <div className="score">
           <span>Hands: {score.hands}</span>
           <span>
@@ -112,16 +109,33 @@ export default function App() {
         </div>
       </header>
 
-      <div className="filters">
-        {Object.entries(GROUPS).map(([g, label]) => (
-          <label key={g} className={enabled[g] ? 'on' : ''}>
-            <input type="checkbox" checked={enabled[g]} onChange={() => toggleGroup(g)} />
-            {label}
-          </label>
-        ))}
+      <div className="mode-row">
+        <div className="mode-toggle">
+          {Object.entries(MODES).map(([m, cfg]) => (
+            <button
+              key={m}
+              className={`mode-btn ${mode === m ? 'active' : ''}`}
+              onClick={() => switchMode(m)}
+            >
+              {cfg.label}
+            </button>
+          ))}
+        </div>
+        <div className="filters">
+          {Object.entries(groups).map(([g, label]) => (
+            <label key={g} className={enabled[mode][g] ? 'on' : ''}>
+              <input
+                type="checkbox"
+                checked={!!enabled[mode][g]}
+                onChange={() => toggleGroup(g)}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
       </div>
 
-      <div className="situation">{describe(question)}</div>
+      <div className="situation">{question.description}</div>
 
       <Table question={question} />
 
@@ -138,14 +152,14 @@ export default function App() {
           disabled={answered}
           onClick={() => choose('call')}
         >
-          {callLabel}
+          {question.callLabel}
         </button>
         <button
           className={`btn raise ${answered && answer === 'raise' ? (wasCorrect ? 'picked-ok' : 'picked-bad') : ''}`}
           disabled={answered}
           onClick={() => choose('raise')}
         >
-          {raiseLabel}
+          {question.raiseLabel}
         </button>
       </div>
 
@@ -170,7 +184,7 @@ export default function App() {
               </div>
             ))}
           </div>
-          <button className="btn next" onClick={nextHand}>
+          <button className="btn next" onClick={() => nextHand()}>
             Next hand (space)
           </button>
         </div>

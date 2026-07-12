@@ -162,7 +162,24 @@ export function buildQuestion(enabledGroups) {
   const pot = seats.reduce((sum, s) => sum + s.committed, 0)
   const toCall = scenario.openSize ? round1(scenario.openSize - heroCommitted) : null
 
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
+  const description = scenario.villain
+    ? `${scenario.villain} raises to ${fmt(scenario.openSize)} BB.${scenario.hero === 'BB' ? '' : ' Folded to you.'} You are in the ${scenario.hero}.`
+    : `Folded to you in the ${scenario.hero}.`
+  const raiseLabel = scenario.villain
+    ? `3-Bet to ${fmt(scenario.raiseTo)} BB`
+    : `Raise to ${fmt(scenario.raiseTo)} BB`
+  const callLabel =
+    toCall !== null && toCall > 0
+      ? `Call ${fmt(toCall)} BB`
+      : scenario.hero === 'SB' && !scenario.villain
+        ? 'Limp 0.5 BB'
+        : 'Call'
+
   return {
+    mode: '6max',
+    positions: POSITIONS,
+    displayName: (p) => p,
     scenario,
     cards: [card1, card2],
     key,
@@ -170,5 +187,8 @@ export function buildQuestion(enabledGroups) {
     seats,
     pot: round1(pot),
     toCall,
+    description,
+    raiseLabel,
+    callLabel,
   }
 }
