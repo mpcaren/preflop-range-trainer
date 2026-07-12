@@ -1,4 +1,4 @@
-import { comboKey, dealRandomCombo } from './poker.js'
+import { RANKS, SUITS, comboKey, dealRandomCombo } from './poker.js'
 
 // ---- Range file loading -----------------------------------------------------
 
@@ -137,6 +137,50 @@ function committed(pos, scenario) {
   return amt
 }
 
+// Aggregate a 6-max scenario's per-combo ranges into hand-class frequencies
+// for the range chart (average across the class's combos).
+const gridCache = new Map()
+
+function combosForClass(label) {
+  const r1 = label[0]
+  const r2 = label[1]
+  const out = []
+  if (r1 === r2) {
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < i; j++) out.push(comboKey(r1 + SUITS[i], r2 + SUITS[j]))
+  } else if (label[2] === 's') {
+    for (const s of SUITS) out.push(comboKey(r1 + s, r2 + s))
+  } else {
+    for (const s1 of SUITS)
+      for (const s2 of SUITS) if (s1 !== s2) out.push(comboKey(r1 + s1, r2 + s2))
+  }
+  return out
+}
+
+function classGrid(scenario) {
+  if (gridCache.has(scenario.id)) return gridCache.get(scenario.id)
+  const desc = [...RANKS].reverse()
+  const grid = {}
+  for (let r = 0; r < 13; r++) {
+    for (let c = 0; c < 13; c++) {
+      const label =
+        r === c ? desc[r] + desc[c] : r < c ? desc[r] + desc[c] + 's' : desc[c] + desc[r] + 'o'
+      const combos = combosForClass(label)
+      let raise = 0
+      let call = 0
+      for (const key of combos) {
+        raise += scenario.raiseRange[key] ?? 0
+        if (scenario.callRange) call += scenario.callRange[key] ?? 0
+      }
+      raise /= combos.length
+      call /= combos.length
+      grid[label] = { w: 1, raise, call, fold: Math.max(0, 1 - raise - call) }
+    }
+  }
+  gridCache.set(scenario.id, grid)
+  return grid
+}
+
 export function buildQuestion(enabledGroups) {
   const pool = SCENARIOS.filter((s) => enabledGroups[s.group])
   const scenario = pool[Math.floor(Math.random() * pool.length)]
@@ -190,5 +234,6 @@ export function buildQuestion(enabledGroups) {
     description,
     raiseLabel,
     callLabel,
+    grid: classGrid(scenario),
   }
 }

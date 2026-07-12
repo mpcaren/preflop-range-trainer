@@ -389,6 +389,83 @@ h1 {
   color: #b8c4cd;
 }
 
+/* ---- Range chart ---- */
+
+:root {
+  --gc-raise: #e2574d;
+  --gc-call: #5aab5a;
+  --gc-fold: #4179b9;
+}
+
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 1px;
+  margin: 12px auto 4px;
+  max-width: 400px;
+  background: #0d1114;
+  border: 1px solid #2c3944;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.rg-cell {
+  position: relative;
+  aspect-ratio: 1;
+  background: #1b2126;
+  overflow: hidden;
+}
+
+.rg-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.rg-label {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 7px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.rg-hl {
+  outline: 2px solid #ffd97a;
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+.rg-legend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 11px;
+  color: #9fb2bf;
+  margin-bottom: 4px;
+}
+
+.rg-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rg-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.rg-sw.raise { background: var(--gc-raise); }
+.rg-sw.call { background: var(--gc-call); }
+.rg-sw.fold { background: var(--gc-fold); }
+
 footer {
   margin-top: 22px;
   text-align: center;

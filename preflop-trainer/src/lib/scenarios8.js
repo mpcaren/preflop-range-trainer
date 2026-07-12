@@ -200,5 +200,6 @@ export function buildQuestion8(enabledGroups) {
     description,
     raiseLabel,
     callLabel,
+    grid: scenario.hands,
   }
 }

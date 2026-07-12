@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Table from './components/Table.jsx'
+import RangeGrid from './components/RangeGrid.jsx'
 import { SUIT_SYMBOL, handClass } from './lib/poker.js'
 import { buildQuestion, GROUPS } from './lib/scenarios.js'
 import { buildQuestion8, GROUPS8 } from './lib/scenarios8.js'
@@ -184,6 +185,7 @@ export default function App() {
               </div>
             ))}
           </div>
+          <RangeGrid grid={question.grid} highlight={handClass(c1, c2)} />
           <button className="btn next" onClick={() => nextHand()}>
             Next hand (space)
           </button>
