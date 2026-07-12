@@ -19,7 +19,9 @@ Ranges are NL50 GTO solutions loaded from plain-text range files (`combo: freque
 
 ## How to run
 
-Requires [Node.js](https://nodejs.org) 18 or newer.
+**No-install option:** just open [`PreflopTrainer.html`](PreflopTrainer.html) in any browser — it is a prebuilt, self-contained copy of the app (all code and ranges inlined). Double-clicking it works; no server, Node, or internet connection required.
+
+**Dev option** (to modify ranges or code) — requires [Node.js](https://nodejs.org) 18 or newer:
 
 ```
 cd preflop-trainer
@@ -27,7 +29,11 @@ npm install
 npm run dev
 ```
 
-Then open the URL Vite prints (http://localhost:5173).
+Then open the URL Vite prints (http://localhost:5173). After changing ranges or code, regenerate the portable `PreflopTrainer.html` with:
+
+```
+npm run build:portable
+```
 
 ## Controls
 
