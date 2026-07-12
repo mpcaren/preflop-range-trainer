@@ -183,7 +183,10 @@ function classGrid(scenario) {
 
 export function buildQuestion(enabledGroups) {
   const pool = SCENARIOS.filter((s) => enabledGroups[s.group])
-  const scenario = pool[Math.floor(Math.random() * pool.length)]
+  return buildQuestionFor(pool[Math.floor(Math.random() * pool.length)])
+}
+
+export function buildQuestionFor(scenario) {
   const [card1, card2] = dealRandomCombo()
   const key = comboKey(card1, card2)
 

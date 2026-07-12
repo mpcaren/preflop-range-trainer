@@ -44,6 +44,10 @@ Then open the URL Vite prints (http://localhost:5173). After changing ranges or 
 npm run build:portable
 ```
 
+## Main menu and weak-spot tracking
+
+The app opens on a main menu with one-click buttons to practice **all 8-max spots** or **all 6-max spots**, plus cards for each individual spot category. Every answered question is recorded (in your browser's localStorage) into a 3×3 weak-spot grid — RFI / 3-Bet / Facing 4-Bet across early / middle / late position. The grid shows your accuracy per bucket (after 5+ hands), highlights your weakest bucket, and each cell is a shortcut that launches a drill of exactly those spots (mixing 6-max and 8-max where both apply). Esc returns to the menu; stats can be reset from the menu.
+
 ## Controls
 
 - **A** — fold, **S** — call, **D** — raise (or click the buttons)

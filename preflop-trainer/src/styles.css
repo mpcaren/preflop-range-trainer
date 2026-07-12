@@ -389,6 +389,274 @@ h1 {
   color: #b8c4cd;
 }
 
+/* ---- Main menu ---- */
+
+.menu {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+.menu-hero {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.menu-hero h1 {
+  font-size: 34px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd97a, #ff9d5c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+.menu-hero p {
+  color: #8fa0ad;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.menu-main-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.menu-big {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 26px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  min-width: 280px;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.menu-big:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.menu-big.m8 {
+  background: linear-gradient(135deg, #1e4d33, #17663c);
+  border-color: #2e8b57;
+}
+
+.menu-big.m6 {
+  background: linear-gradient(135deg, #1c3a5e, #1f5586);
+  border-color: #3f96d0;
+}
+
+.mb-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.mb-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.menu-cats {
+  margin-top: 26px;
+}
+
+.menu-cats h2,
+.weak-spots h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b8c4cd;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: #171e25;
+  border: 1px solid #2c3944;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.1s ease, transform 0.08s ease;
+}
+
+.cat-card:hover {
+  border-color: #3f96d0;
+  transform: translateY(-1px);
+}
+
+.cc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+
+.cc-desc {
+  font-size: 12px;
+  color: #7d8c98;
+}
+
+/* ---- Weak spots ---- */
+
+.weak-spots {
+  margin-top: 26px;
+  background: #141a20;
+  border: 1px solid #2c3944;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.ws-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ws-reset {
+  background: none;
+  border: none;
+  color: #5c6b77;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: 110px repeat(3, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ws-col-label {
+  text-align: center;
+  font-size: 12px;
+  color: #8fa0ad;
+  font-weight: 700;
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+.ws-row-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b8c4cd;
+  display: flex;
+  align-items: center;
+}
+
+.ws-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 8px;
+  border: 1px solid #2c3944;
+  background: #1b232b;
+  padding: 8px 4px;
+  cursor: pointer;
+  min-height: 58px;
+  position: relative;
+  transition: transform 0.08s ease, border-color 0.1s ease;
+}
+
+.ws-cell:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: #ffd97a;
+}
+
+.ws-cell:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.ws-cell.good { border-color: #2e7d4f; background: #14251c; }
+.ws-cell.mid { border-color: #a8842c; background: #262013; }
+.ws-cell.bad { border-color: #a33c30; background: #291715; }
+
+.ws-cell.worst {
+  outline: 2px solid #ff5d5d;
+  outline-offset: 1px;
+}
+
+.ws-acc {
+  font-size: 17px;
+  font-weight: 800;
+  color: #e8e8e8;
+}
+
+.ws-cell.good .ws-acc { color: #6fe09a; }
+.ws-cell.mid .ws-acc { color: #ffd97a; }
+.ws-cell.bad .ws-acc { color: #ff8a75; }
+
+.ws-n {
+  font-size: 10px;
+  color: #7d8c98;
+}
+
+.ws-go {
+  font-size: 10px;
+  color: #3f96d0;
+  margin-top: 2px;
+}
+
+.ws-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #5c6b77;
+}
+
+/* ---- Practice header extras ---- */
+
+.menu-link {
+  background: none;
+  border: 1px solid #2c3944;
+  color: #b8c4cd;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.menu-link:hover {
+  border-color: #3f96d0;
+  color: #fff;
+}
+
+.drill-badge {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #ffd97a;
+  background: #262013;
+  border: 1px solid #a8842c;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+.filters {
+  margin: 12px 0;
+}
+
 /* ---- Range chart ---- */
 
 :root {

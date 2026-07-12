@@ -112,8 +112,10 @@ function name8(pos) {
 
 export function buildQuestion8(enabledGroups) {
   const pool = SCENARIOS8.filter((s) => enabledGroups[s.group] && s.cumTotal > 0)
-  const scenario = pool[Math.floor(Math.random() * pool.length)]
+  return buildQuestion8For(pool[Math.floor(Math.random() * pool.length)])
+}
 
+export function buildQuestion8For(scenario) {
   // For RFI / vs-open every hand is possible; for deeper nodes deal weighted
   // by how often the hand reaches the node.
   const roll = Math.random() * scenario.cumTotal
